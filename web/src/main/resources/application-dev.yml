@@ -1,0 +1,71 @@
+server:
+  port: 8787 # https端口号
+  ssl:
+    key-store: classpath:keystore.p12 #证书的路径.
+    key-alias: tomcat #证书别名
+    enabled: true
+    key-store-password: 123456 #证书密码
+    key-store-type: PKCS12 #秘钥库类型
+  http:
+    port: 8888
+
+spring:
+  application:
+    name: live # 应用服务名
+
+  # druid配置
+  datasource:
+    druid:
+      url: jdbc:mysql://49.233.175.25:3306/live?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimeZone=GMT
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      db-type: com.alibaba.druid.pool.DruidDataSource
+      username: root
+      password: 1231231q
+      # 初始化大小，最小，最大
+      initial-size: 8
+      min-idle: 1
+      max-active: 20
+      max-wait: 60000 # 配置获取连接等待超时的时间
+      time-between-eviction-runs-millis: 300000 # 配置一个连接在池中最小生存的时间，单位是毫秒
+      validation-query: SELECT 1 # 校验SQL，Oracle配置 spring.datasource.validationQuery=SELECT 1 FROM DUAL，如果不配validationQuery项，则下面三项配置无用
+
+  mvc:
+    date-format: yyyy-MM-dd # 设定日期的格式
+
+  # thymeleaf模板引擎
+  thymeleaf:
+    cache: false # 缓存功能，生产环境中请设为 true
+
+  # 文件上传大小限制
+  servlet:
+    multipart:
+      max-file-size: 1024MB
+      max-request-size: 1024MB
+
+# mybatis-plus配置
+mybatis-plus:
+  mapper-locations: classpath:mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+
+# 自定义配置
+live:
+  ip: 49.233.175.25 # 直播流服务器的 ip
+  port: 8080 # 直播流服务器的hls端口
+  materialFilePath: /Users/apple/home/lives/material # 直播资料文件存放路径
+  video:
+    filepath: /Users/apple/home/videos # 课程回放的视频文件上传路径
+    materialFilePath: /Users/apple/home/videos/material # 课后作业的文件存放路径
+  homework:
+    filepath: /Users/apple/home/temp # 作业文件存放路径
+
+# 用户密码混淆盐
+security:
+  md5salt: P2SSW@RD
+
+
+# 记录日志
+logging:
+  config: classpath:logback.xml
+  level:
+    root: INFO

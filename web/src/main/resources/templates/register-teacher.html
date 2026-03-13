@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="zh">
+<head>
+    <meta charset="utf-8"/>
+    <link th:href="@{/css/bootstrap.min.css}" rel="stylesheet" />
+    <link th:href="@{/css/loginStyle.css}" rel="stylesheet" />
+    <title>老师注册</title>
+    <style>
+        body {
+            background-image: linear-gradient(to left, rgb(119, 129, 250), rgb(70, 177, 234));
+            margin-top: 150px !important;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+    <div class="row">
+        <div class="col-md-10 offset=md-1">
+            <div class="row">
+                <div class="col-md-5 register-left">
+                    <h2>“在线教学直播平台”</h2>
+                    <p>在线教学平台是一款基于OBS直播推流的线上平台，主要用于教师以直播的方式与学生进行在线"教"与"学"，打破了传统的线下教学模式，开启了一种新颖的学习方式。</p>
+                    <p>已有账号？</p>
+                    <a href="login.html" th:href="@{/login}">
+                        <button class="btn btn-dark btn-secondary"
+                                type="button">返回登录
+                        </button>
+                    </a>
+                </div>
+                <div class="col-md-7 register-right">
+                    <h4>老师注册</h4>
+                    <h4 style="color: red; text-align: center" th:text="${message}"></h4>
+                    <form class="register-form" method="post" th:action="@{/register/teacher}">
+                        <div class="form-group">
+                            <input class="form-control" name="nickname" placeholder="昵称" required type="text"/>
+                        </div>
+                        <div class="form-group">
+                            <input class="form-control" name="email" placeholder="电子邮箱" required type="email"/>
+                        </div>
+                        <div class="form-group">
+                            <input class="form-control" name="password" placeholder="密码" required type="password"/>
+                        </div>
+                        <div class="well well-sm" style="text-align:center;margin-bottom: 10px;">
+                        </div>
+                        <button class="btn btn-primary btn-block" type="submit">注册</button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+</body>
+
+</html>

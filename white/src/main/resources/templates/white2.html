@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta content="width=device-width, initial-scale=1.0, minimum-scale=1.0" name="viewport">
+    <title>HTML5电子白板</title>
+    <!--图标字体 -->
+    <link href="/baiban/css/fonts.css" rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link href="/baiban/lib/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <!-- jQuery (Bootstrap 的所有 JavaScript 插件都依赖 jQuery，所以必须放在前边) -->
+    <script src="/baiban/lib/jquery/jquery-3.3.1.min.js"></script>
+    <!-- 加载 Bootstrap 的所有 JavaScript 插件。你也可以根据需要只加载单个插件。 -->
+    <script src="/baiban/lib/bootstrap/js/bootstrap.min.js"></script>
+    <script src="/baiban/lib/jquery/jquery.cookie.js"></script>
+
+    <link href="/baiban/css/index.css" rel="stylesheet">
+
+    <!-- fabric Canvas库 -->
+    <script src="/baiban/lib/fabric/fabric.2.2.3.min.js"></script>
+
+    <!-- 调色板插件 -->
+    <script src="/baiban/lib/colorpicker/colorpicker.min.js"></script>
+
+    <script src="/baiban/lib/bootbox/bootbox.min.js"></script>
+</head>
+<body>
+
+<div id="username-page">
+    <div class="hidden">
+        <form id="dataForm" name="dataForm">
+            <div class="form-group">
+                <input autocomplete="off" class="form-control" id="topicName2" placeholder="Topic Name"
+                       th:value="${topicName}"
+                       type="text"/>
+            </div>
+            <div class="form-group">
+                <button class="accent username-submit" type="submit">Start</button>
+            </div>
+        </form>
+        <div id="topic-data"></div>
+    </div>
+</div>
+
+<!--白板模式-->
+<div id="top-panel">
+    <nav class="navbar navbar-default" role="navigation" id="navigation">
+        <div class="btn-group middle-vertical" id="modes" data-toggle="buttons">
+            <label class="btn btn-default active">
+                <input type="radio" name="modes" id="whiteboard-mode" checked="checked">白板模式
+            </label>
+            <label class="btn btn-default">
+                <input type="radio" name="modes" id="pdf-mode">PDF演示
+            </label>
+        </div>
+        <div class="btn-group middle-vertical" id="page-controller">
+            <button id="prev-page" class="btn btn-default"><span class="icon-left-open"></span> </button>
+            <button class="btn btn-default" id="page">
+                <span id="current-page">1</span>/<span id="total-page">1</span>
+            </button>
+            <button id="next-page" class="btn btn-default"><span class="icon-right-open"></span> </button>
+        </div>
+        <div id="fullscreen-controller" class="icon-resize-full icon-hover" data-toggle="tooltip" data-placement="bottom" title="全屏" data-container="body"></div>
+        <div id="slide-play" class="tool-btn" data-toggle="tooltip" data-placement="bottom" title="播放" data-container="body"><img src="/baiban/icon/play.png" /> </div>
+    </nav>
+</div>
+
+<!--绘图区-->
+<canvas width="1280" height="720" id="main-canvas"><h2>您的浏览器不支持HTML5的Canvas，建议更换浏览器使用</h2></canvas>
+<!--文档loading动画-->
+<div id="doc-loading"><div><img id="loading-gif" src="/baiban/icon/loading.gif"></div></div>
+
+<!--底部栏-->
+<div id="bottom-panel">
+    <div id="status"></div>
+    <div id="file-name-container">
+        <label>当前文档： </label><div id="file-name" ></div>
+    </div>
+</div>
+
+<!--PDF演示层-->
+<div id="pdf-panel">
+    <div id="pdf-top">
+        <nav class="navbar navbar-default" role="navigation" id="pdf-nav">
+            <div class="btn-group middle-vertical" id="pdf-page-controller">
+                <button class="btn btn-default" id="previous"><span class="icon-left-open"></span> </button>
+                <button class="btn btn-default" id="pdf-page"><input id="pageNumber" value="0"/><span id="numPages">/ 0</span></button>
+                <button class="btn btn-default" id="next"><span class="icon-right-open"></span> </button>
+            </div>
+            <div id="highlighter-file-block">
+                <button class="btn btn-success" id="pdf-file">选择文件</button>
+                <button class="btn btn-default tool-btn" id="highlighter"
+                        data-toggle="tooltip" data-placement="bottom"
+                        title="荧光笔颜色" data-container="body"
+                        data-target="highlighter-fragment">
+                    <div class="icon-circle"></div>
+                </button>
+                <br/>
+                <div class="zero-wrapper">
+                    <div class="fragment popover bottom" id="highlighter-fragment">
+                        <div class="arrow"></div>
+                        <div class="popover-content">
+                            <span class="color-item" style="background-color: rgb(240,240,100)"></span>
+                            <span class="color-item" style="background-color: rgb(255,169,100)"></span>
+                            <span class="color-item" style="background-color: rgb(100,255,100)"></span>
+                            <span class="color-item" style="background-color: rgb(135,206,235)"></span>
+                            <span class="color-item" style="background-color: rgb(150,150,150)"></span>
+                            <span class="color-item" style="background-color: rgb(255,192,203)"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </div>
+    <div id="pdf-content">
+        <iframe src="" id="pdf-content-frame"></iframe>
+    </div>
+</div>
+
+<script src="/baiban/js/global.js"></script>
+<script src="/baiban/js/doc.js"></script>
+<script src="/baiban/js/index.js"></script>
+<script src="/baiban/js/paint-tools.js"></script>
+<script src="/baiban/js/pdf.js"></script>
+
+
+<script src="/baiban/js/sockjs.min.js"></script>
+<script src="/baiban/js/stomp.min.js"></script>
+<script src="/baiban/js/baibanMin.js"></script>
+<script>
+    data_connect();
+</script>
+</body>
+</html>

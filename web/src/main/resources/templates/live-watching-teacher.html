@@ -1,0 +1,59 @@
+<html lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="ie=edge" http-equiv="X-UA-Compatible">
+    <title>发布直播</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+    <link href="css/style.css" rel="stylesheet" th:href="@{/css/style.css}">
+    <script src="/demo/require.js"></script>
+    <script src="/demo/main.js"></script>
+</head>
+
+<body>
+<!--导航栏-->
+<div th:replace="header::header"></div>
+<!--导航栏-->
+
+<!--播放器-->
+<div class="container-fluid">
+    <div class="row">
+
+        <div class="col-1"></div>
+
+        <div class="col-3" style="padding-top:10px">
+            <video-js>
+                <embed id="rtmp-streamer" src="/demo/RtmpStreamer.swf" bgcolor="#999999" quality="high"
+                       width="100%" height="200" allowScriptAccess="sameDomain" type="application/x-shockwave-flash">
+
+                <div style="padding-top: 10px;">
+                    <input id="url" type="hidden" title="url" th:value="${rtmpLivePath}">
+                    <input id="stream-name" type="hidden" title="stream-name" th:value="${myStream}">
+                    <button id="publish">开始直播</button>
+                    <button id="streamer-disconnect">断开直播</button>
+                </div>
+            </video-js>
+
+            <div style="display:none;">
+                <button id="play">观看直播</button>
+                <button id="player-disconnect">断开观看</button>
+            </div>
+
+            <iframe border="0" frameborder="no" id="mainFrame" onload="resizeIframe(this)"
+                    src="/chat/liveId" style="width:340px;height: 310px;" th:src="@{/chat/}+${liveId}"></iframe>
+        </div>
+
+        <div class="col-7" id="baiban" style="padding: 0;">
+            <iframe border="0" frameborder="no" id="baibanFrame" onload="resizeIframe(this)"
+                    src="/white/liveId" style="width:100%; height: 540px;padding-top:10px;" th:src="@{/white/}+${liveId}"></iframe>
+        </div>
+    <div class="row">
+        <div class="col-2"></div>
+        <a class="btn btn-success" href="#" th:href="@{/live/material/}+${liveMaterial.id}"
+           th:if="${liveMaterial}">下载直播资料</a>
+    </div>
+
+</div>
+
+</body>
+</html>
